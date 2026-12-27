@@ -1,0 +1,3 @@
+<mvc:View controllerName="hub.knowledge.Knowledge" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+	<VBox id="content" />
+</mvc:View>

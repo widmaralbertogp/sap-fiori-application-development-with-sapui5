@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>SAP Basics</title>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;color:#1d2d3e;background:#f5f6f7}
+nav{background:#0a6ed1;padding:8px}nav button{margin:3px;background:#fff}
+button{border:1px solid #0064d9;color:#0064d9;background:#fff;border-radius:6px;padding:8px 12px;cursor:pointer}
+section{display:none;padding:16px}.card{background:#fff;border-radius:10px;padding:14px;margin:12px 0;box-shadow:0 1px 4px #0002}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #d9d9d9;padding:8px;text-align:left}th{background:#eaf4fd}
+pre{background:#1d2d3e;color:#fff;padding:10px;border-radius:6px;overflow-x:auto}
+.tile{display:inline-block;width:130px;height:100px;background:#fff;border-radius:12px;padding:10px;margin:6px;box-shadow:0 1px 5px #0003;cursor:pointer}
+.tile b{display:block;font-size:30px;color:#0064d9;margin-top:14px}input{padding:8px}
+</style></head><body><nav id="nav"></nav>
+
+<section data-title="Fiori">
+<h2>What is SAP Fiori?</h2><p>The design system that makes SAP apps look alike and feel simple. SAPUI5 is the tool to build them.</p>
+<div class="card"><h3>Try a launchpad</h3><div class="tile">Orders<b>12</b></div><div class="tile">Invoices<b>5</b></div><div class="tile">Stock<b>60</b></div><p id="tileMsg">Click a tile.</p></div>
+<div class="card"><table><tr><th>Principle</th><th>Question to ask</th></tr><tr><td>Role-based</td><td>Does each person see only their tasks?</td></tr><tr><td>Adaptive</td><td>Does it work on a phone?</td></tr><tr><td>Simple</td><td>Can it be done in few steps?</td></tr><tr><td>Coherent</td><td>Do all apps behave alike?</td></tr><tr><td>Delightful</td><td>Is it pleasant to use?</td></tr></table></div></section>
+
+<section data-title="UI vs UX">
+<h2>UI is what you see, UX is how it feels</h2><p>Test it: press Save with each form empty.</p>
+<div class="card"><h3>Poor UX</h3><input> <button onclick="this.nextElementSibling.textContent='Error 500'">Save</button> <span></span></div>
+<div class="card"><h3>Good UX</h3><label>Customer name <input id="cust" placeholder="Ana Perez"></label> <button id="save">Save</button> <span id="saveMsg"></span></div></section>
+
+<section data-title="jQuery">
+<h2>jQuery: less code to touch the page</h2><p>SAPUI5 uses it inside. You will find it in older projects.</p>
+<div class="card"><table><tr><th>Task</th><th>jQuery</th><th>Plain JavaScript</th></tr><tr><td>Select</td><td>$("#box")</td><td>document.querySelector("#box")</td></tr><tr><td>Change text</td><td>.text("Hi")</td><td>.textContent = "Hi"</td></tr><tr><td>Click</td><td>.on("click", fn)</td><td>.addEventListener("click", fn)</td></tr></table></div>
+<div class="card"><button id="color">Change color</button> <button id="hide">Hide / show</button><div id="box" class="card">I am the box</div><pre>$("#box").css("background", "#cde9ff");
+$("#box").slideToggle();</pre></div>
+<p><b>Careful:</b> in SAPUI5 do not move controls with jQuery. Change the model or the control property. jQuery.sap.* is deprecated.</p></section>
+
+<section data-title="AJAX">
+<h2>Client and server with AJAX</h2><p>AJAX asks the server for data without reloading the page. OData later works on this same idea.</p>
+<div class="card"><table><tr><th>Step</th><th>Who</th><th>What happens</th></tr><tr><td>1</td><td>Browser</td><td>Sends a request (GET)</td></tr><tr><td>2</td><td>Server</td><td>Finds the data</td></tr><tr><td>3</td><td>Server</td><td>Answers with JSON</td></tr><tr><td>4</td><td>Browser</td><td>Draws it on screen</td></tr></table></div>
+<div class="card"><button id="load">Load products</button> <span id="status"></span><table id="products"></table><pre>$.getJSON("products.json").done(function (list) {
+  // draw each product
+});</pre><p>Challenge: edit products.json, save, and press the button again.</p></div></section>
+
+<section data-title="MVC">
+<h2>Model, View, Controller</h2><p>Type and watch: the controller updates the model, and the view shows the model.</p>
+<div class="card">Name: <input id="name" value="Ana"><h3 id="view"></h3><pre id="model"></pre></div>
+<div class="card"><table><tr><th>Part</th><th>Job</th><th>File in your hub</th></tr><tr><td>Model</td><td>Data</td><td>examples/examples.json</td></tr><tr><td>View</td><td>Screen</td><td>view/App.view.xml</td></tr><tr><td>Controller</td><td>Actions</td><td>controller/App.controller.js</td></tr></table></div></section>
+
+<section data-title="Environment">
+<h2>SAP cloud and your PC</h2>
+<div class="card"><table><tr><th>In the course</th><th>On your PC</th></tr><tr><td>Business Application Studio</td><td>VS Code</td></tr><tr><td>Project wizard</td><td>SAP Fiori tools generator</td></tr><tr><td>Run configuration</td><td>npm start and ui5.yaml</td></tr><tr><td>Cloud Foundry</td><td>cf CLI, then deploy to the cloud</td></tr></table></div>
+<div class="card"><h3>Trial countdown</h3>Registration date: <input type="date" id="start"><p id="days"></p></div></section>
+
+<script>
+$("section").each(function(){const s=$(this);$("<button>").text(s.data("title")).on("click",()=>{$("section").hide();s.show()}).appendTo("#nav")});
+$("section").first().show();
+$(".tile").on("click",function(){$("#tileMsg").text("Opening app: "+this.firstChild.textContent)});
+$("#save").on("click",()=>{const v=$("#cust").val().trim();$("#saveMsg").text(v?"Saved: "+v:"Please write the customer name.");if(!v)$("#cust").trigger("focus")});
+$("#color").on("click",()=>$("#box").css("background","#cde9ff"));
+$("#hide").on("click",()=>$("#box").slideToggle());
+$("#load").on("click",()=>{$("#status").text("Requesting...");$.getJSON("products.json").done(list=>{const t=$("#products").html("<tr><th>Product</th><th>Price</th><th>Stock</th></tr>");list.forEach(p=>$("<tr>").append($("<td>").text(p.name),$("<td>").text(p.price),$("<td>").text(p.stock||"Sold out")).appendTo(t));$("#status").text("200 OK")}).fail(x=>$("#status").text("Error "+x.status))});
+function draw(){const m={name:$("#name").val()};$("#view").text("Hello, "+m.name);$("#model").text(JSON.stringify(m))}
+$("#name").on("input",draw);draw();
+$("#start").on("change",function(){const left=90-Math.floor((Date.now()-new Date(this.value))/864e5);$("#days").text(left>0?"Days left: "+left:"This trial has ended.")});
+</script></body></html>

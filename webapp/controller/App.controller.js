@@ -20,15 +20,24 @@ sap.ui.define([
 
 		onSelectExample: function (oEvent) {
 			var oExample = oEvent.getSource().getBindingContext("hub").getObject();
-			var oApp = this.byId("app");
+			this._openView(oExample.name, oExample.viewName);
+		},
+
+		onOpenKnowledge: function () {
+			this._openView("Knowledge Base", "hub.knowledge.Knowledge");
+		},
+
+		onOpenSapBasics: function () {
+			this._openView("SAP Basics", "hub.sapbasics.SapBasics");
+		},
+
+		_openView: function (sTitle, sViewName) {
 			var oContainer = this.byId("exampleContainer");
-
-			this.byId("examplePage").setTitle(oExample.name);
-
-			XMLView.create({ viewName: oExample.viewName }).then(function (oView) {
+			this.byId("examplePage").setTitle(sTitle);
+			XMLView.create({ viewName: sViewName }).then(function (oView) {
 				oContainer.destroyItems();
 				oContainer.addItem(oView);
-				oApp.to(this.byId("examplePage"));
+				this.byId("app").to(this.byId("examplePage"));
 			}.bind(this));
 		},
 

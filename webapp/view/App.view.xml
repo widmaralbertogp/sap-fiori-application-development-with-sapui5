@@ -5,27 +5,21 @@
 	displayBlock="true">
 	<App id="app" initialPage="menuPage">
 		<pages>
-			<!-- Menu: one button per example, in columns -->
 			<Page id="menuPage" title="Project Menu">
 				<content>
 					<VBox class="sapUiSmallMargin">
+						<Title text="Knowledge Base" class="sapUiTinyMargin" />
+						<Button text="Open Knowledge Base" press=".onOpenKnowledge" width="18rem" class="sapUiTinyMargin" />
+						<Title text="SAP Basics" class="sapUiTinyMargin" />
+						<Button text="Open SAP Basics" press=".onOpenSapBasics" width="18rem" class="sapUiTinyMargin" />
+						<Title text="SAPUI5 Course" class="sapUiTinyMargin" />
 						<FlexBox wrap="Wrap" items="{hub>/examples}">
-							<Button
-								text="{hub>label}"
-								press=".onSelectExample"
-								width="18rem"
-								class="sapUiTinyMargin" />
+							<Button text="{hub>label}" press=".onSelectExample" width="18rem" class="sapUiTinyMargin" />
 						</FlexBox>
-						<Button
-							text="0 - Exit"
-							type="Reject"
-							press=".onExit"
-							class="sapUiTinyMargin" />
+						<Button text="0 - Exit" type="Reject" press=".onExit" class="sapUiTinyMargin" />
 					</VBox>
 				</content>
 			</Page>
-
-			<!-- Example: shows the selected example inside the container -->
 			<Page id="examplePage">
 				<content>
 					<VBox id="exampleContainer" class="sapUiSmallMargin" />
@@ -38,16 +32,11 @@
 					</Toolbar>
 				</footer>
 			</Page>
-
-			<!-- Exit -->
 			<Page id="exitPage" title="Goodbye">
 				<content>
 					<VBox class="sapUiSmallMargin">
 						<Text text="Thank you for using the program! Goodbye." />
-						<Button
-							text="Start again"
-							press=".onBackToMenu"
-							class="sapUiSmallMarginTop" />
+						<Button text="Start again" press=".onBackToMenu" class="sapUiSmallMarginTop" />
 					</VBox>
 				</content>
 			</Page>
