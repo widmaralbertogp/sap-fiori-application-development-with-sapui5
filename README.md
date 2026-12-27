@@ -17,14 +17,41 @@ hub/        Local hub app: a menu and one folder per example
 labs-bas/   Labs copied from SAP BAS, one folder per lab
 ```
 
-## How to run
+## How to run the hub
 
-The instructions will be added when the hub is created.
+Requirements: Node.js 22 (or 20.11+) and npm.
+
+```bash
+cd hub
+npm install
+npm start
+```
+
+`npm start` runs `ui5 serve` and opens the hub in the browser
+(by default at http://localhost:8080/index.html).
+
+## How to add an example
+
+1. Create a folder in `hub/webapp/examples/`, named after the concept
+   (for example `data-binding/`).
+2. Put the view inside it (`DataBinding.view.xml`) and, if it needs one,
+   its controller (`DataBinding.controller.js`).
+3. Add one entry to `hub/webapp/examples/examples.json`:
+
+```json
+{
+	"name": "Data Binding",
+	"viewName": "hub.examples.databinding.DataBinding"
+}
+```
+
+The button appears in the menu by itself.
 
 ## Progress
 
 | Lab | Status |
 |-----|--------|
+| Welcome Message (hub starter) | Done |
 | (first lab) | Pending |
 
 ## Notes

@@ -1,0 +1,44 @@
+{
+	"_version": "1.60.0",
+	"sap.app": {
+		"id": "hub",
+		"type": "application",
+		"title": "SAPUI5 Hub",
+		"applicationVersion": {
+			"version": "1.0.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "hub.view.App",
+			"type": "XML",
+			"id": "appView"
+		},
+		"dependencies": {
+			"minUI5Version": "1.120.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"models": {
+			"hub": {
+				"type": "sap.ui.model.json.JSONModel",
+				"uri": "examples/examples.json"
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		}
+	}
+}
