@@ -14,7 +14,7 @@
 						<Button text="Open SAP Basics" press=".onOpenSapBasics" width="18rem" class="sapUiTinyMargin" />
 						<Title text="SAPUI5 Course" class="sapUiTinyMargin" />
 						<FlexBox wrap="Wrap" items="{hub>/examples}">
-							<Button text="{hub>label}" press=".onSelectExample" width="18rem" class="sapUiTinyMargin" />
+							<Button text="{hub>label}" icon="{hub>icon}" press=".onSelectExample" width="18rem" class="sapUiTinyMargin" />
 						</FlexBox>
 						<Button text="0 - Exit" type="Reject" press=".onExit" class="sapUiTinyMargin" />
 					</VBox>

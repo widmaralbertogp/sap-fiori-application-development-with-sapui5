@@ -1,8 +1,13 @@
 {
-	"examples": [
-		{
-			"name": "Welcome Message",
-			"viewName": "hub.examples.welcome.Welcome"
-		}
-	]
+  "examples": [
+    {
+      "name": "Welcome Message",
+      "viewName": "hub.examples.welcome.Welcome"
+    },
+    {
+      "name": "Invoices",
+      "viewName": "hub.examples.invoiceslauncher.Launcher",
+      "icon": "sap-icon://sales-quote"
+    }
+  ]
 }
