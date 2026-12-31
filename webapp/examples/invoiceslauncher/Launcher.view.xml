@@ -1,4 +1,8 @@
-<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:html="http://www.w3.org/1999/xhtml">
-    <html:iframe src="examples/invoices/index.html" title="Invoices"
-                 style="width: 100%; height: 70vh; border: 0;" />
+<mvc:View controllerName="hub.examples.invoiceslauncher.Launcher"
+          xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+          xmlns:html="http://www.w3.org/1999/xhtml">
+    <FlexBox id="steps" wrap="Wrap" />
+    <Text id="files" class="sapUiTinyMargin" />
+    <html:iframe name="stepFrame" title="Step"
+                 style="width: 100%; height: 55vh; border: 1px solid #ccc;" />
 </mvc:View>
