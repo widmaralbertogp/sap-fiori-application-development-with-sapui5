@@ -1,0 +1,13 @@
+{
+  "_version": "1.12.0",
+  "sap.app": { "id": "org.saega.SAPUI5", "type": "application" },
+  "sap.ui5": {
+    "rootView": { "viewName": "org.saega.SAPUI5.view.App", "type": "XML", "id": "app" },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "org.saega.SAPUI5.i18n.i18n" }
+      }
+    }
+  }
+}
