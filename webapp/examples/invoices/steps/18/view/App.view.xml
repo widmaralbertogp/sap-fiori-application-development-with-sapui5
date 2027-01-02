@@ -3,7 +3,7 @@
 <Panel headerText="{i18n>helloPanel}" width="auto" class="sapUiResponsiveMargin"><content>
     <Button text="{i18n>showHelloButtonText}" press=".onShowHello" class="sapUiSmallMarginEnd" />
     <Input value="{/recipient/name}" valueLiveUpdate="true" width="60%" />
-    <Text text="Hello {/recipient/name}" class="sapUiSmallMargin helloText" />
+    <Text text="Hello {/recipient/name}" class="sapUiSmallMargin" />
 </content></Panel>
 </content></Page></pages></App></Shell>
 </mvc:View>

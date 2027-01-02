@@ -1,9 +1,9 @@
 <mvc:View controllerName="org.saega.SAPUI5.controller.App" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
-<Shell><App><pages><Page title="{i18n>appTitle}"><content>
+<App><pages><Page title="{i18n>appTitle}"><content>
 <Panel headerText="{i18n>helloPanel}" width="auto"><content>
     <Button text="{i18n>showHelloButtonText}" press=".onShowHello" />
     <Input value="{/recipient/name}" valueLiveUpdate="true" width="60%" />
     <Text text="Hello {/recipient/name}" />
 </content></Panel>
-</content></Page></pages></App></Shell>
+</content></Page></pages></App>
 </mvc:View>

@@ -12,7 +12,7 @@
 						<Button text="Open Knowledge Base" press=".onOpenKnowledge" width="18rem" class="sapUiTinyMargin" />
 						<Title text="SAP Basics" class="sapUiTinyMargin" />
 						<Button text="Open SAP Basics" press=".onOpenSapBasics" width="18rem" class="sapUiTinyMargin" />
-						<Title text="SAPUI5 Course" class="sapUiTinyMargin" />
+						<Title text="SAP Fiori Desarrollo de Aplicaciones SAPUI5 de Cero a Avanzado (SAP BAS)" class="sapUiTinyMargin" />
 						<FlexBox wrap="Wrap" items="{hub>/examples}">
 							<Button text="{hub>label}" icon="{hub>icon}" press=".onSelectExample" width="18rem" class="sapUiTinyMargin" />
 						</FlexBox>

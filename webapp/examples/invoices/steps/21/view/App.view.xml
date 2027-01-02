@@ -1,0 +1,5 @@
+<mvc:View controllerName="org.saega.SAPUI5.controller.App" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+<Shell><App><pages><Page title="{i18n>appTitle}"><content>
+<mvc:XMLView viewName="org.saega.SAPUI5.view.HelloPanel" />
+</content></Page></pages></App></Shell>
+</mvc:View>

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "SAPUI5 hub: a menu where every example of the course is its own folder",
   "scripts": {
-    "start": "ui5 serve --open index.html",
+    "start": "ui5 serve --open course.html",
     "build": "ui5 build --dest dist"
   },
   "devDependencies": {

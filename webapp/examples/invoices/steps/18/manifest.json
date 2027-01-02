@@ -2,7 +2,6 @@
   "_version": "1.12.0",
   "sap.app": { "id": "org.saega.SAPUI5", "type": "application" },
   "sap.ui5": {
-    "resources": { "css": [{ "uri": "css/style.css" }] },
     "rootView": { "viewName": "org.saega.SAPUI5.view.App", "type": "XML", "id": "app" },
     "models": {
       "i18n": {
